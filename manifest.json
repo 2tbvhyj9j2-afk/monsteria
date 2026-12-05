@@ -1,0 +1,23 @@
+{
+  "name": "MONSTERIA - 魔物少女たちの冒険",
+  "short_name": "MONSTERIA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf4",
+  "theme_color": "#241b42",
+  "description": "魔物少女たちを集めて、育てて、進化させるモンスター育成RPG。",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

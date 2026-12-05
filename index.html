@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#241b42">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MONSTERIA">
+  <meta name="description" content="魔物少女たちの冒険。集めて、育てて、進化させるモンスター育成RPG。">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>MONSTERIA</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">MONSTERIA · MONSTER TAMER RPG</div>
+        <h1>MONSTERIA <span>✦</span></h1>
+      </div>
+      <div class="wallet">
+        <div>💎 <b id="gems">1,000</b></div>
+        <div>🪙 <b id="gold">5,000</b></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill">WELCOME, TAMER!</span>
+            <h2>魔物少女たちと、<br>新しい冒険へ。</h2>
+            <p>お気に入りの仲間を育てて、<br>世界の謎を解き明かそう。</p>
+            <button class="primary" data-go="battle">冒険に出発 <span>➜</span></button>
+          </div>
+          <div class="hero-mascot" aria-label="フレイナ">🔥</div>
+          <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+        </div>
+
+        <div class="section-head"><div><span class="eyebrow">YOUR JOURNEY</span><h3>冒険の記録</h3></div><span class="tiny-tag">STAGE 01</span></div>
+        <div class="stats-grid">
+          <div class="stat-tile"><span>仲間の数</span><b id="owned-count">3</b><small>MONSTERS</small></div>
+          <div class="stat-tile"><span>図鑑登録</span><b id="dex-count">3</b><small>DISCOVERED</small></div>
+          <div class="stat-tile"><span>勝利数</span><b id="wins">0</b><small>VICTORIES</small></div>
+        </div>
+
+        <div class="section-head"><div><span class="eyebrow">YOUR PARTY</span><h3>編成中の仲間</h3></div><button class="text-button" data-go="monsters">編成する ›</button></div>
+        <div id="home-party" class="party-strip"></div>
+
+        <div class="notice">
+          <div class="notice-icon">📜</div>
+          <div><b>はじまりの森</b><p>森の奥で、不思議な魔力が揺れている……。</p></div>
+          <span>NEW</span>
+        </div>
+      </section>
+
+      <section id="monsters" class="screen">
+        <div class="page-title"><span class="eyebrow">MONSTER COLLECTION</span><h2>モンスター</h2><p>仲間たちの個性を見つけよう。</p></div>
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">すべて</button>
+          <button class="filter" data-filter="火">🔥 火</button>
+          <button class="filter" data-filter="水">💧 水</button>
+          <button class="filter" data-filter="風">🍃 風</button>
+          <button class="filter" data-filter="土">🌿 土</button>
+          <button class="filter" data-filter="光">✨ 光</button>
+          <button class="filter" data-filter="闇">🌙 闇</button>
+        </div>
+        <div id="monster-grid" class="monster-grid"></div>
+      </section>
+
+      <section id="detail" class="screen">
+        <button class="back-button" data-go="monsters">‹ モンスター一覧</button>
+        <div id="detail-content"></div>
+      </section>
+
+      <section id="battle" class="screen">
+        <div class="page-title"><span class="eyebrow">QUEST · AREA 01</span><h2>はじまりの森</h2><p>森に潜む魔物を倒して、仲間を強くしよう。</p></div>
+        <div class="battle-arena">
+          <div class="enemy-area">
+            <span class="arena-label">WILD MONSTERS</span>
+            <div id="enemy-row" class="enemy-row"></div>
+          </div>
+          <div class="arena-divider"><span>VS</span></div>
+          <div class="ally-area">
+            <span class="arena-label">YOUR PARTY</span>
+            <div id="battle-party" class="battle-party"></div>
+          </div>
+        </div>
+        <div class="battle-panel">
+          <div class="battle-status" id="battle-status">森の魔物が現れた！ 行動する仲間を選んでね。</div>
+          <div id="battle-log" class="battle-log">バトル準備完了。まずは「攻撃」か「スキル」を選ぼう。</div>
+          <div class="command-grid">
+            <button class="command" id="attack-btn">⚔️<span>攻撃</span></button>
+            <button class="command" id="skill-btn">✨<span>スキル</span></button>
+            <button class="command" id="guard-btn">🛡️<span>防御</span></button>
+            <button class="command" id="new-battle-btn">🔄<span>再挑戦</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="summon" class="screen">
+        <div class="page-title"><span class="eyebrow">MYSTIC SUMMON</span><h2>幻魔召喚</h2><p>魔力を込めて、新しい仲間を呼び出そう。</p></div>
+        <div class="summon-banner">
+          <div class="summon-orb">✧</div>
+          <div class="summon-text"><span>LIMITED? NO — FIRST CALL</span><h3>星詠みの召喚</h3><p>まだ見ぬ仲間との出会い。</p></div>
+        </div>
+        <div class="summon-rates"><b>召喚提供割合</b><span>SSR 9% · SR 20% · R 30% · N 41%</span><small>※開発用の仮設定です。</small></div>
+        <button id="single-summon" class="primary full">1回召喚　💎 300</button>
+        <button id="ten-summon" class="secondary full">10回召喚　💎 3,000</button>
+        <div id="summon-result" class="result-box">召喚結果はここに表示されます。</div>
+      </section>
+
+      <section id="breed" class="screen">
+        <div class="page-title"><span class="eyebrow">EVOLUTION & BREEDING</span><h2>進化・配合</h2><p>仲間の可能性を引き出そう。</p></div>
+        <div class="feature-card">
+          <div class="feature-icon">🌟</div><div><b>進化</b><p>レベル10以上の仲間は、ゴールドを使って進化できます。</p></div>
+        </div>
+        <div id="evolution-list" class="evolution-list"></div>
+        <div class="feature-card">
+          <div class="feature-icon">🧬</div><div><b>配合</b><p>異なる仲間を組み合わせ、新しい可能性を見つけよう。配合レシピは今後追加予定です。</p></div>
+        </div>
+      </section>
+
+      <section id="profile" class="screen">
+        <div class="page-title"><span class="eyebrow">TAMER PROFILE</span><h2>テイマー情報</h2><p>冒険の進み具合を確認しよう。</p></div>
+        <div class="profile-card"><div class="profile-avatar">🧙</div><div><b>見習いテイマー</b><span>RANK 1</span></div></div>
+        <div class="profile-list">
+          <div><span>所持モンスター</span><b id="profile-owned">3体</b></div>
+          <div><span>図鑑登録数</span><b id="profile-dex">3体</b></div>
+          <div><span>バトル勝利数</span><b id="profile-wins">0回</b></div>
+        </div>
+        <button id="reset-save" class="danger-button">セーブデータを初期化</button>
+        <p class="footnote">この試作品のデータは、このブラウザ内に保存されます。ブラウザのデータ削除や端末変更で失われる場合があります。</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small>ホーム</small></button>
+      <button class="nav-item" data-go="monsters"><span>♡</span><small>仲間</small></button>
+      <button class="nav-item nav-main" data-go="battle"><span>⚔</span><small>冒険</small></button>
+      <button class="nav-item" data-go="summon"><span>✧</span><small>召喚</small></button>
+      <button class="nav-item" data-go="breed"><span>♧</span><small>育成</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modal-close">×</button><div id="modal-content"></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
