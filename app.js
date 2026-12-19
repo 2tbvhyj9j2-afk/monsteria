@@ -97,7 +97,7 @@ function battleAction(kind){
   const xp=e.xp||20,gold=e.gold||30;
   gainXP(m,xp);state.gold+=gold;state.wins++;state.quest++;state.gems+=20;
   battle.log="勝利！ "+m.name+"は経験値"+xp+"・"+gold+"G・ジェム20を獲得！";
-  save();renderHome();renderBattle();$("#battle-status").textContent="VICTORY ✦ 勝利！";$("#victory-overlay").classList.remove("hidden");return;
+  save();renderHome();renderBattle();$("#battle-status").textContent="VICTORY ✦ 勝利！";setTimeout(()=>{if(battle&&battle.over&&battle.log.startsWith("勝利"))$("#victory-overlay").classList.remove("hidden");},kind==="skill"?1250:750);return;
  }
  battle.turn="enemy";renderBattle();
  setTimeout(()=>{
