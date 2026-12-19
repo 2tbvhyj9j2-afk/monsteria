@@ -90,3 +90,22 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 @keyframes battleIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes enemyIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
 @media(max-height:740px){.duel-portrait{height:165px}.enemy-portrait{height:110px}}
+
+/* Side-by-side battle formation: ally left, enemy right */
+.battle-arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ally enemy";align-items:center;gap:8px;min-height:340px;padding:14px 9px;overflow:visible}
+.battle-arena .enemy-area{grid-area:enemy;min-width:0;text-align:center}
+.battle-arena .ally-area{grid-area:ally;min-width:0;text-align:center}
+.battle-arena .arena-divider{position:absolute;left:50%;top:14%;bottom:14%;height:auto;margin:0;border-top:0;border-left:1px dashed #b9a9d1}
+.battle-arena .arena-divider span{left:0;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.battle-arena .arena-label{display:block;text-align:center;font-size:8px}
+.battle-arena .enemy-row{min-height:0;padding:8px 0 0}
+.battle-arena .battle-party{min-height:0;padding-top:8px}
+.battle-arena .duel-name{font-size:10px;min-height:25px;display:flex;align-items:center;justify-content:center}
+.battle-arena .duel-portrait{height:205px;max-width:100%;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.battle-arena .duel-portrait img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
+.battle-arena .enemy-portrait{height:155px}
+.battle-arena .duel-hp{width:92%;margin-top:8px}
+.battle-arena .duel-side small{font-size:9px}
+.battle-arena .duel-roster{gap:4px}
+.battle-arena .duel-switch{padding:5px 7px;font-size:9px}
+@media(max-height:740px){.battle-arena{min-height:310px}.battle-arena .duel-portrait{height:175px}.battle-arena .enemy-portrait{height:135px}}
