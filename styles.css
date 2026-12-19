@@ -65,3 +65,19 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 @keyframes rayFx{0%{opacity:0;transform:scale(.2) rotate(-30deg)}50%{opacity:1}100%{opacity:0;transform:scale(1.7) rotate(30deg)}}
 @keyframes cutinFx{0%{opacity:0;transform:translateX(-110%)}18%,75%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(110%)}}
 @keyframes damageFx{0%{opacity:0;transform:translate(-50%,20px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-65px) scale(1.2)}}
+
+/* Victory popup and full-body battle portraits */
+.victory-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:#171025b8;backdrop-filter:blur(5px)}
+.victory-overlay.hidden{display:none}
+.victory-card{width:min(100%,330px);padding:28px 22px 22px;text-align:center;border:1px solid #eadcf8;border-radius:24px;background:linear-gradient(155deg,#fffaff,#eee5fb);box-shadow:0 18px 55px #10091e66;animation:victoryPop .28s ease-out both}
+.victory-card h2{margin:7px 0;color:#8053bd;font-size:34px;letter-spacing:2px}
+.victory-card p{margin:0 0 20px;color:#655777;font-size:12px}
+.victory-spark{font-size:34px;color:#e8b94e}
+.victory-card .primary{width:100%}
+@keyframes victoryPop{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.battle-arena{min-height:365px}
+.battle-party{min-height:205px}
+.duel-portrait{height:180px;overflow:visible}
+.duel-portrait img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+.enemy-portrait{height:70px}
+@media(max-height:740px){.duel-portrait{height:155px}.battle-party{min-height:180px}.battle-arena{min-height:340px}}
