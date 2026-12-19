@@ -81,3 +81,12 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 .duel-portrait img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
 .enemy-portrait{height:70px}
 @media(max-height:740px){.duel-portrait{height:155px}.battle-party{min-height:180px}.battle-arena{min-height:340px}}
+
+/* Battle character idle motion and full-body framing */
+.duel-portrait{height:190px;overflow:visible;align-items:end}
+.duel-portrait img{height:100%;width:auto;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;animation:battleIdle 2.8s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 7px 9px #34214b35)}
+.enemy-portrait{height:125px}
+.enemy-portrait img{animation:enemyIdle 2.4s ease-in-out infinite}
+@keyframes battleIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes enemyIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+@media(max-height:740px){.duel-portrait{height:165px}.enemy-portrait{height:110px}}
