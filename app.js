@@ -51,3 +51,23 @@ async function init(){
  ensureParty();await save();bind();renderHome();showScreen("home");startBattle();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 init();
+
+// iPhone Safariの拡大操作を抑制
+let lastTouchEnd = 0;
+
+document.addEventListener("touchend", (event) => {
+  const now = Date.now();
+
+  if (now - lastTouchEnd <= 350) {
+    event.preventDefault();
+  }
+
+  lastTouchEnd = now;
+}, { passive: false });
+
+// ピンチ操作による拡大を抑制
+["gesturestart", "gesturechange", "gestureend"].forEach(type => {
+  document.addEventListener(type, event => {
+    event.preventDefault();
+  }, { passive: false });
+});
