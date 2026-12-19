@@ -36,6 +36,7 @@ function renderEvolution(){const eligible=state.owned.filter(m=>m.level>=10&&!m.
 function evolve(uid){const m=owned(uid);if(!m||m.evolved)return;if(state.gold<800){toast("ゴールドが足りません");return;}state.gold-=800;m.evolved=true;m.rarity=m.rarity==="N"?"R":m.rarity==="R"?"SR":m.rarity==="SR"?"SSR":"UR";m.level+=1;m.hp+=25;m.atk+=8;m.def+=7;m.spd+=4;m.name=m.evolution||m.name+"・進化";m.emoji="🌟";m.color="linear-gradient(145deg,#fff0bd,#d5b8ff)";save();renderEvolution();toast(m.name+"に進化した！");}
 let battleActorIndex = 0;
 function startBattle(){
+ const overlay=$("#victory-overlay");if(overlay)overlay.classList.add("hidden");
  const team=partyMembers();
  const e=enemiesBase[Math.floor(Math.random()*enemiesBase.length)];
  battle={enemy:{...e,hpNow:e.hp,maxHp:e.hp},turn:"player",guard:false,over:false,log:"野生の"+e.name+"が現れた！"};
@@ -96,7 +97,7 @@ function battleAction(kind){
   const xp=e.xp||20,gold=e.gold||30;
   gainXP(m,xp);state.gold+=gold;state.wins++;state.quest++;state.gems+=20;
   battle.log="勝利！ "+m.name+"は経験値"+xp+"・"+gold+"G・ジェム20を獲得！";
-  save();renderHome();renderBattle();$("#battle-status").textContent="VICTORY ✦ 勝利！";return;
+  save();renderHome();renderBattle();$("#battle-status").textContent="VICTORY ✦ 勝利！";$("#victory-overlay").classList.remove("hidden");return;
  }
  battle.turn="enemy";renderBattle();
  setTimeout(()=>{
@@ -115,7 +116,7 @@ function battleAction(kind){
 }
 function summonOne(){if(state.gems<300){toast("ジェムが足りません");return;}state.gems-=300;const r=Math.random()*100;let rarity=r<1?"UR":r<10?"SSR":r<30?"SR":r<60?"R":"N";const pool=starterData.filter(m=>m.rarity===rarity);const template=pool[Math.floor(Math.random()*pool.length)]||starterData[Math.floor(Math.random()*starterData.length)];const m={...template,uid:template.id+"-"+Math.random().toString(36).slice(2,8),level:1,xp:0};state.owned.push(m);if(!state.dex.includes(m.id))state.dex.push(m.id);save();$("#summon-result").innerHTML=`${m.art?`<img class="summon-character-image" src="${m.art}" alt="${m.name}">`:`<div class="reveal-emoji">${m.emoji}</div>`}<b>${m.name} が仲間になった！</b><p>${m.element}属性 · ${m.rarity} · ${m.species}</p>`;$("#gems").textContent=state.gems.toLocaleString();renderHome();}
 function summonTen(){if(state.gems<3000){toast("ジェムが足りません");return;}for(let i=0;i<10;i++){state.gems-=300;const r=Math.random()*100;let rarity=r<1?"UR":r<10?"SSR":r<30?"SR":r<60?"R":"N";const pool=starterData.filter(m=>m.rarity===rarity);const t=pool[Math.floor(Math.random()*pool.length)]||starterData[0];state.owned.push({...t,uid:t.id+"-"+Math.random().toString(36).slice(2,8),level:1,xp:0});if(!state.dex.includes(t.id))state.dex.push(t.id);}save();$("#summon-result").textContent="10体の仲間を召喚したよ！ モンスター一覧で確認してね。";$("#gems").textContent=state.gems.toLocaleString();renderHome();}
-function bind(){ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.go)));$$(".filter").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMonsters();});$("#attack-btn").onclick=()=>battleAction("attack");$("#skill-btn").onclick=()=>battleAction("skill");$("#guard-btn").onclick=()=>battleAction("guard");$("#new-battle-btn").onclick=()=>{startBattle();};$("#single-summon").onclick=summonOne;$("#ten-summon").onclick=summonTen;$("#reset-save").onclick=async()=>{if(confirm("セーブデータを初期化しますか？")){state=freshState();ensureParty();await save();renderHome();toast("初期化しました");showScreen("home");}};$("#modal-close").onclick=()=>$("#modal").classList.add("hidden");}
+function bind(){ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.go)));$$(".filter").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMonsters();});$("#attack-btn").onclick=()=>battleAction("attack");$("#skill-btn").onclick=()=>battleAction("skill");$("#guard-btn").onclick=()=>battleAction("guard");$("#new-battle-btn").onclick=()=>{startBattle();};$("#victory-next-btn").onclick=()=>startBattle();$("#single-summon").onclick=summonOne;$("#ten-summon").onclick=summonTen;$("#reset-save").onclick=async()=>{if(confirm("セーブデータを初期化しますか？")){state=freshState();ensureParty();await save();renderHome();toast("初期化しました");showScreen("home");}};$("#modal-close").onclick=()=>$("#modal").classList.add("hidden");}
 async function init(){
  state=await load()||freshState();
  // Migrate older saves: attach current artwork data without overwriting player progress.
