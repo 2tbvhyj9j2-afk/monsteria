@@ -70,6 +70,7 @@ function renderBattle(){
  $("#battle-log").textContent=battle.log||"行動を選んでね。";
  ["#attack-btn","#skill-btn","#guard-btn"].forEach(s=>$(s).disabled=battle.over||battle.turn!=="player");
  $("#new-battle-btn").disabled=false;
+ $("#new-battle-btn").innerHTML=battle.over?(battle.turn==="over"&&battle.log.startsWith("勝利")?"➡️<span>次のバトルへ</span>":"🔄<span>再挑戦</span>"):"🔄<span>バトル再開</span>";
  $("#attack-btn").innerHTML='⚔️<span>攻撃</span>';
  $("#skill-btn").innerHTML='🌟<span>必殺技</span>';
  $("#guard-btn").innerHTML='🛡️<span>防御</span>';
