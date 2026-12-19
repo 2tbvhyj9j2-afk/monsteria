@@ -118,7 +118,7 @@ function bind(){ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>showS
 async function init(){
  state=await load()||freshState();
  // Migrate older saves: attach current artwork data without overwriting player progress.
- state.owned=(state.owned||[]).map(m=>{const base=starterData.find(x=>x.id===m.id);return base?{...base,...m,art:base.art||m.art}:m;});
+ state.owned=(state.owned||[]).map(m=>{const base=starterData.find(x=>x.id===m.id);const merged=base?{...base,...m,art:base.art||m.art}:m;merged.maxHp=merged.maxHp||merged.hp;return merged;});
  // Make the six launch characters visible in the collection, preserving existing progress.
  for(const base of starterData){if(!state.owned.some(m=>m.id===base.id)){state.owned.push({...base,uid:base.id+"-"+Math.random().toString(36).slice(2,7)});}if(!state.dex.includes(base.id))state.dex.push(base.id);}
  ensureParty();await save();bind();renderHome();showScreen("home");startBattle();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
