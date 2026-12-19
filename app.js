@@ -34,14 +34,87 @@ function showDetail(uid){const m=owned(uid);if(!m)return;$("#detail-content").in
 function gainXP(m,amount){m.xp+=amount;while(m.xp>=m.level*20&&m.level<50){m.xp-=m.level*20;m.level++;m.hp+=8;m.atk+=3;m.def+=2;m.spd+=1;toast(m.name+"がレベルアップ！ Lv."+m.level);}if(m.level>=50)m.xp=0;}
 function renderEvolution(){const eligible=state.owned.filter(m=>m.level>=10&&!m.evolved);$("#evolution-list").innerHTML=eligible.length?eligible.map(m=>`<div class="evo-row"><span class="evo-emoji">${m.emoji}</span><div><b>${m.name}</b><small>進化先：${m.evolution||"上位種"}</small></div><button data-evo="${m.uid}">進化 800G</button></div>`).join(""):'<p class="footnote">レベル10以上になると、ここに進化できる仲間が表示されます。バトルや育成でレベルを上げよう！</p>';$$("[data-evo]").forEach(b=>b.onclick=()=>evolve(b.dataset.evo));}
 function evolve(uid){const m=owned(uid);if(!m||m.evolved)return;if(state.gold<800){toast("ゴールドが足りません");return;}state.gold-=800;m.evolved=true;m.rarity=m.rarity==="N"?"R":m.rarity==="R"?"SR":m.rarity==="SR"?"SSR":"UR";m.level+=1;m.hp+=25;m.atk+=8;m.def+=7;m.spd+=4;m.name=m.evolution||m.name+"・進化";m.emoji="🌟";m.color="linear-gradient(145deg,#fff0bd,#d5b8ff)";save();renderEvolution();toast(m.name+"に進化した！");}
-function startBattle(){const count=Math.min(2+Math.floor(Math.random()*2),3);battle={enemies:Array.from({length:count},(_,i)=>{const e=enemiesBase[Math.floor(Math.random()*enemiesBase.length)];return {...e,hpNow:e.hp,maxHp:e.hp,id:i};}),turn:0,guard:false,over:false};renderBattle();}
-function renderBattle(){if(!battle||battle.over)startBattle();$("#enemy-row").innerHTML=battle.enemies.map(e=>`<div class="enemy"><span class="emoji">${e.emoji}</span><b>${e.name}</b><div class="hp"><i style="width:${Math.max(0,e.hpNow/e.maxHp*100)}%"></i></div></div>`).join("");$("#battle-party").innerHTML=partyMembers().map(m=>`<div class="battle-ally">${m.art?`<img class="battle-character-image" src="${m.art}" alt="${m.name}">`:`<span class="emoji">${m.emoji}</span>`}<b>${m.name}</b><small>HP ${m.hp}</small></div>`).join("");$("#battle-status").textContent=battle.over?"バトル終了":`味方のターン！ 敵 ${battle.enemies.length}体`;$("#attack-btn").disabled=battle.over;$("#skill-btn").disabled=battle.over;$("#guard-btn").disabled=battle.over;}
-function battleAction(kind){if(!battle||battle.over)return;const team=partyMembers();if(!team.length){toast("先に仲間を編成してね");return;}let log=[];for(const m of team){const target=battle.enemies.find(e=>e.hpNow>0);if(!target)break;let dmg=kind==="skill"?Math.max(5,m.atk*1.65-target.def):Math.max(3,m.atk-target.def);if(kind==="guard"){dmg=0;battle.guard=true;}target.hpNow=Math.max(0,target.hpNow-dmg);if(dmg)log.push(`${m.name}の${kind==="skill"?m.skill:"攻撃"}！ ${Math.floor(dmg)}ダメージ`);else log.push(`${m.name}は防御した。`);}
-battle.enemies=battle.enemies.filter(e=>e.hpNow>0);if(!battle.enemies.length){const xp=45,gold=90;team.forEach(m=>gainXP(m,xp));state.gold+=gold;state.wins++;state.quest++;state.gems+=20;battle.over=true;log.push(`勝利！ 経験値${xp}・${gold}G・ジェム20を獲得！`);save();renderHome();}else{const target=team[Math.floor(Math.random()*team.length)];const enemy=battle.enemies[0];const damage=Math.max(2,enemy.atk-target.def*(battle.guard?.65:0.35));target.hp=Math.max(1,target.hp-Math.floor(damage));log.push(`${enemy.name}の反撃！ ${target.name}に${Math.floor(damage)}ダメージ`);battle.guard=false;}
-$("#battle-log").textContent=log.join(" / ");$("#battle-status").textContent=battle.over?"勝利！":"行動結果";renderBattle();if(battle.over)$("#battle-status").textContent="勝利！ 次の冒険に進めるよ。";}
+let battleActorIndex = 0;
+function startBattle(){
+ const team=partyMembers();
+ const e=enemiesBase[Math.floor(Math.random()*enemiesBase.length)];
+ battle={enemy:{...e,hpNow:e.hp,maxHp:e.hp},turn:"player",guard:false,over:false,log:"野生の"+e.name+"が現れた！"};
+ battleActorIndex=Math.min(battleActorIndex,Math.max(0,team.length-1));
+ renderBattle();
+}
+function battleEffect(kind,actor){
+ const arena=$(".battle-arena");
+ if(!arena)return;
+ arena.querySelectorAll(".battle-fx,.battle-cutin").forEach(x=>x.remove());
+ const fx=document.createElement("div");
+ fx.className="battle-fx "+kind;
+ fx.innerHTML=kind==="ultimate" ? '<div class="fx-flash"></div><div class="fx-ring"></div><div class="fx-rays">✦ ✧ ✦</div>' : '<div class="fx-slash">✦</div><div class="fx-burst">✧</div>';
+ arena.appendChild(fx);
+ if(kind==="ultimate"){
+  const cut=document.createElement("div");cut.className="battle-cutin";
+  cut.innerHTML=(actor.art?'<img src="'+actor.art+'" alt="">':'<span>'+actor.emoji+'</span>')+'<strong>'+actor.name+'</strong><small>'+actor.skill+'</small>';
+  arena.appendChild(cut);
+ }
+ setTimeout(()=>{fx.remove();arena.querySelectorAll(".battle-cutin").forEach(x=>x.remove());},kind==="ultimate"?1150:650);
+}
+function renderBattle(){
+ if(!battle)startBattle();
+ const team=partyMembers();
+ if(!team.length){$("#enemy-row").innerHTML='<p class="footnote">仲間を編成してね。</p>';$("#battle-party").innerHTML="";return;}
+ battleActorIndex=Math.max(0,Math.min(battleActorIndex,team.length-1));
+ const m=team[battleActorIndex],e=battle.enemy;
+ $("#enemy-row").innerHTML='<div class="duel-side enemy-side"><div class="duel-name">WILD · '+e.name+'</div><div class="duel-portrait enemy-portrait">'+e.emoji+'</div><div class="duel-hp"><i style="width:'+Math.max(0,e.hpNow/e.maxHp*100)+'%"></i></div><small>HP '+Math.max(0,e.hpNow)+' / '+e.maxHp+'</small></div>';
+ $("#battle-party").innerHTML='<div class="duel-side ally-side"><div class="duel-name">'+m.name+' · Lv.'+m.level+'</div><div class="duel-portrait">'+(m.art?'<img src="'+m.art+'" alt="'+m.name+'">':m.emoji)+'</div><div class="duel-hp ally-hp"><i style="width:'+Math.max(0,m.hp/m.maxHp*100)+'%"></i></div><small>HP '+m.hp+' / '+m.maxHp+'</small></div><div class="duel-roster">'+team.map((x,i)=>'<button class="duel-switch '+(i===battleActorIndex?'selected':'')+'" data-duel-index="'+i+'">'+x.name+'</button>').join("")+'</div>';
+ $$(".duel-switch").forEach(b=>b.onclick=()=>{if(battle.turn!=="player"||battle.over)return;battleActorIndex=Number(b.dataset.duelIndex);renderBattle();});
+ $("#battle-status").textContent=battle.over?"勝利！":battle.turn==="player"?"あなたのターン："+m.name:"敵のターン…";
+ $("#battle-log").textContent=battle.log||"行動を選んでね。";
+ ["#attack-btn","#skill-btn","#guard-btn"].forEach(s=>$(s).disabled=battle.over||battle.turn!=="player");
+ $("#new-battle-btn").disabled=false;
+ $("#attack-btn").innerHTML='⚔️<span>攻撃</span>';
+ $("#skill-btn").innerHTML='🌟<span>必殺技</span>';
+ $("#guard-btn").innerHTML='🛡️<span>防御</span>';
+}
+function battleAction(kind){
+ if(!battle||battle.over||battle.turn!=="player")return;
+ const team=partyMembers();if(!team.length)return;
+ const m=team[battleActorIndex],e=battle.enemy;
+ if(kind==="guard"){
+  battle.guard=true;battle.log=m.name+"は身構えた！ 次の敵の攻撃を大幅に軽減する。";
+ }else{
+  const ultimate=kind==="skill";
+  const base=ultimate?m.atk*2.25:m.atk;
+  const damage=Math.max(1,Math.floor(base-e.def*(ultimate?0.45:0.8)));
+  e.hpNow=Math.max(0,e.hpNow-damage);
+  battleEffect(ultimate?"ultimate":"slash",m);
+  battle.log=(ultimate?m.name+"の必殺技「"+m.skill+"」！ ":""+m.name+"の通常攻撃！ ")+damage+"ダメージ！";
+  const log=document.createElement("div");log.className="battle-damage "+(ultimate?"critical":"");log.textContent="-"+damage;$(".battle-arena").appendChild(log);setTimeout(()=>log.remove(),850);
+ }
+ renderBattle();
+ if(e.hpNow<=0){
+  battle.over=true;battle.turn="over";
+  const xp=e.xp||20,gold=e.gold||30;
+  gainXP(m,xp);state.gold+=gold;state.wins++;state.quest++;state.gems+=20;
+  battle.log="勝利！ "+m.name+"は経験値"+xp+"・"+gold+"G・ジェム20を獲得！";
+  save();renderHome();renderBattle();$("#battle-status").textContent="VICTORY ✦ 勝利！";return;
+ }
+ battle.turn="enemy";renderBattle();
+ setTimeout(()=>{
+  if(!battle||battle.over)return;
+  const target=owned(m.uid);
+  const raw=Math.max(3,e.atk-Math.floor(target.def*0.45));
+  const damage=Math.max(1,Math.floor(raw*(battle.guard?0.35:1)));
+  target.hp=Math.max(0,target.hp-damage);battle.guard=false;
+  battleEffect("enemy-hit",target);
+  battle.log=e.name+"の反撃！ "+target.name+"に"+damage+"ダメージ！";
+  if(target.hp<=0){battle.over=true;battle.turn="over";battle.log=target.name+"は倒れてしまった…。再挑戦してね。";}
+  else battle.turn="player";
+  save();renderBattle();
+  if(battle.over)$("#battle-status").textContent="DEFEAT · 敗北";
+ },750);
+}
 function summonOne(){if(state.gems<300){toast("ジェムが足りません");return;}state.gems-=300;const r=Math.random()*100;let rarity=r<1?"UR":r<10?"SSR":r<30?"SR":r<60?"R":"N";const pool=starterData.filter(m=>m.rarity===rarity);const template=pool[Math.floor(Math.random()*pool.length)]||starterData[Math.floor(Math.random()*starterData.length)];const m={...template,uid:template.id+"-"+Math.random().toString(36).slice(2,8),level:1,xp:0};state.owned.push(m);if(!state.dex.includes(m.id))state.dex.push(m.id);save();$("#summon-result").innerHTML=`${m.art?`<img class="summon-character-image" src="${m.art}" alt="${m.name}">`:`<div class="reveal-emoji">${m.emoji}</div>`}<b>${m.name} が仲間になった！</b><p>${m.element}属性 · ${m.rarity} · ${m.species}</p>`;$("#gems").textContent=state.gems.toLocaleString();renderHome();}
 function summonTen(){if(state.gems<3000){toast("ジェムが足りません");return;}for(let i=0;i<10;i++){state.gems-=300;const r=Math.random()*100;let rarity=r<1?"UR":r<10?"SSR":r<30?"SR":r<60?"R":"N";const pool=starterData.filter(m=>m.rarity===rarity);const t=pool[Math.floor(Math.random()*pool.length)]||starterData[0];state.owned.push({...t,uid:t.id+"-"+Math.random().toString(36).slice(2,8),level:1,xp:0});if(!state.dex.includes(t.id))state.dex.push(t.id);}save();$("#summon-result").textContent="10体の仲間を召喚したよ！ モンスター一覧で確認してね。";$("#gems").textContent=state.gems.toLocaleString();renderHome();}
-function bind(){ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.go)));$$(".filter").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMonsters();});$("#attack-btn").onclick=()=>battleAction("attack");$("#skill-btn").onclick=()=>battleAction("skill");$("#guard-btn").onclick=()=>battleAction("guard");$("#new-battle-btn").onclick=()=>{startBattle();$("#battle-log").textContent="新しい魔物が現れた！";};$("#single-summon").onclick=summonOne;$("#ten-summon").onclick=summonTen;$("#reset-save").onclick=async()=>{if(confirm("セーブデータを初期化しますか？")){state=freshState();ensureParty();await save();renderHome();toast("初期化しました");showScreen("home");}};$("#modal-close").onclick=()=>$("#modal").classList.add("hidden");}
+function bind(){ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.go)));$$(".filter").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderMonsters();});$("#attack-btn").onclick=()=>battleAction("attack");$("#skill-btn").onclick=()=>battleAction("skill");$("#guard-btn").onclick=()=>battleAction("guard");$("#new-battle-btn").onclick=()=>{startBattle();};$("#single-summon").onclick=summonOne;$("#ten-summon").onclick=summonTen;$("#reset-save").onclick=async()=>{if(confirm("セーブデータを初期化しますか？")){state=freshState();ensureParty();await save();renderHome();toast("初期化しました");showScreen("home");}};$("#modal-close").onclick=()=>$("#modal").classList.add("hidden");}
 async function init(){
  state=await load()||freshState();
  // Migrate older saves: attach current artwork data without overwriting player progress.
