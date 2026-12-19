@@ -56,6 +56,13 @@ function battleEffect(kind,actor){
   cut.innerHTML=(actor.art?'<img src="'+actor.art+'" alt="">':'<span>'+actor.emoji+'</span>')+'<strong>'+actor.name+'</strong><small>'+actor.skill+'</small>';
   arena.appendChild(cut);
  }
+ setTimeout(()=>{
+  const ally=arena.querySelector(".ally-side .duel-portrait");
+  const enemy=arena.querySelector(".enemy-side .duel-portrait");
+  const target=kind==="enemy-hit"?ally:ally;
+  if(target){target.classList.remove("motion-attack","motion-guard","motion-hit","motion-skill");void target.offsetWidth;target.classList.add(kind==="enemy-hit"?"motion-hit":kind==="guard"?"motion-guard":kind==="ultimate"?"motion-skill":"motion-attack");}
+  if(kind!=="enemy-hit"&&enemy){enemy.classList.remove("motion-hit");void enemy.offsetWidth;enemy.classList.add("motion-hit");}
+ },40);
  setTimeout(()=>{fx.remove();arena.querySelectorAll(".battle-cutin").forEach(x=>x.remove());},kind==="ultimate"?1150:650);
 }
 function renderBattle(){
@@ -81,7 +88,7 @@ function battleAction(kind){
  const team=partyMembers();if(!team.length)return;
  const m=team[battleActorIndex],e=battle.enemy;
  if(kind==="guard"){
-  battle.guard=true;battle.log=m.name+"は身構えた！ 次の敵の攻撃を大幅に軽減する。";
+  battle.guard=true;battle.log=m.name+"は身構えた！ 次の敵の攻撃を大幅に軽減する。";battleEffect("guard",m);
  }else{
   const ultimate=kind==="skill";
   const base=ultimate?m.atk*2.25:m.atk;
