@@ -124,3 +124,14 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 .battle-arena .duel-switch{box-shadow:0 3px 7px #42335718}
 @media(max-height:740px){.battle-arena{min-height:340px}.battle-arena .duel-portrait{height:205px}.battle-arena .enemy-portrait{height:165px}}
 @media(max-width:380px){.battle-arena{padding-left:5px;padding-right:5px;gap:4px}.battle-arena .duel-portrait{height:215px}.battle-arena .enemy-portrait{height:170px}}
+
+/* Character action motions — sprite-based 2.5D prototype */
+.battle-arena .duel-portrait{transform-origin:50% 100%;will-change:transform,filter}
+.battle-arena .duel-portrait.motion-attack{animation:actorLunge .48s cubic-bezier(.2,.8,.25,1) both!important}
+.battle-arena .duel-portrait.motion-skill{animation:actorSkill .9s cubic-bezier(.2,.8,.25,1) both!important}
+.battle-arena .duel-portrait.motion-guard{animation:actorGuard .55s ease both!important}
+.battle-arena .duel-portrait.motion-hit{animation:actorHit .42s ease both!important}
+@keyframes actorLunge{0%{transform:translateX(0) scale(1)}35%{transform:translateX(24px) scale(1.06)}65%{transform:translateX(31px) scale(1.03)}100%{transform:translateX(0) scale(1)}}
+@keyframes actorSkill{0%{transform:translateX(0) scale(1);filter:brightness(1)}20%{transform:translateX(-7px) scale(.96);filter:brightness(1.3)}55%{transform:translateX(32px) scale(1.12);filter:brightness(1.8) drop-shadow(0 0 18px #ffe58a)}100%{transform:translateX(0) scale(1);filter:brightness(1)}}
+@keyframes actorGuard{0%,100%{transform:translateY(0) scale(1)}35%,70%{transform:translateY(7px) scale(.94)}}
+@keyframes actorHit{0%,100%{transform:translateX(0);filter:brightness(1)}20%,60%{transform:translateX(-9px);filter:brightness(1.9) saturate(.5)}40%,80%{transform:translateX(7px);filter:brightness(1.3)}}
