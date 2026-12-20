@@ -37,6 +37,7 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 .duel-name{font-size:12px;font-weight:900;letter-spacing:.4px}
 .duel-portrait{height:105px;display:grid;place-items:center;font-size:76px;position:relative}
 .duel-portrait img{height:100%;max-width:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 9px #34214b35)}
+.duel-portrait img[src*="freina-battle"]{image-rendering:pixelated;filter:drop-shadow(0 5px 0 #34214b55)}
 .enemy-portrait{height:70px;font-size:68px}
 .duel-hp{height:9px;max-width:260px;margin:7px auto 3px;border-radius:20px;overflow:hidden;background:#ffffffb8;border:1px solid #ffffff}
 .duel-hp i{display:block;height:100%;background:linear-gradient(90deg,#f36b89,#ffb16f);transition:width .35s}
