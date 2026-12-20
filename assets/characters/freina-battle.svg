@@ -1,34 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 48 64" shape-rendering="crispEdges">
 <rect width="48" height="64" fill="none"/>
-<!-- fox ears -->
-<path fill="#8f2630" d="M10 13V2h5v5h4v8zM29 15V7h4V2h5v12l-5 3z"/>
-<path fill="#f5a0a0" d="M13 10V6h3v5zM32 10V6h3v5z"/>
-<!-- hair silhouette -->
-<path fill="#a92e35" d="M13 12h22v7h3v17h-4v9h-5v-8H16v8h-5V34H8V19h5z"/>
-<path fill="#e64a4e" d="M15 13h16v4h4v14h-3v7h-3V26H18v12h-3v-8h-3V18h3z"/>
-<path fill="#ff8b68" d="M17 14h3v3h-3zM23 13h3v2h-3z"/>
+<!-- three fluffy tails behind the body -->
+<path fill="#8f2635" d="M7 39h4v-5h5v3h4v5h-3v5h-5v-3H8zM31 38h4v-5h5v4h4v5h-3v5h-5v-3h-5zM19 42h5v-5h5v4h4v5h-4v5h-5v-4h-5z"/>
+<path fill="#f2d8c2" d="M9 39h3v-3h3v3h3v4h-3v3h-4v-3H9zM33 38h3v-3h3v4h3v3h-3v3h-4v-3h-2zM21 42h3v-3h3v3h3v4h-3v3h-4v-3h-2z"/>
+<path fill="#c94b50" d="M10 40h3v-2h2v3h3v2h-3v2h-3v-2h-2zM34 39h3v-2h2v3h3v2h-3v2h-3v-2h-2zM22 43h3v-2h2v3h3v2h-3v2h-3v-2h-2z"/>
+<!-- ears -->
+<path fill="#8f2635" d="M13 15V4h4v4h4v9h-4v-3zM29 17V8h4V4h4v11h-4v3z"/>
+<path fill="#f4a0a0" d="M15 12V7h2v5zM32 12V7h2v5z"/>
+<!-- hair back and long side locks -->
+<path fill="#7f2432" d="M13 14h22v5h3v18h-3v8h-4v-7H17v7h-4v-8h-3V19h3z"/>
+<path fill="#bd3541" d="M14 15h20v5h2v13h-3v8h-3v-8H18v8h-3v-8h-3V20h2z"/>
+<path fill="#ed5a58" d="M16 15h5v3h-4v5h-2v-5h1zM24 14h4v3h-4zM30 16h3v5h-2v-3h-2z"/>
+<path fill="#ff9a73" d="M18 17h2v2h-2zM26 15h2v2h-2z"/>
 <!-- face -->
-<path fill="#f7c69e" d="M17 19h14v10l-3 5H20l-3-5z"/>
-<path fill="#5b2330" d="M19 24h3v2h-3zM27 24h3v2h-3z"/>
-<path fill="#c64d52" d="M23 29h3v2h-3z"/>
-<!-- hair fringe -->
-<path fill="#c63840" d="M16 17h5v5h-3v3h-2zM22 16h4v5h-3v3h-2zM27 17h5v6h-3v-3h-2z"/>
-<!-- neck and outfit -->
-<path fill="#f2b88e" d="M21 33h6v5h-6z"/>
-<path fill="#29283d" d="M17 36h14l5 10-3 9H15l-3-9z"/>
-<path fill="#f5eee0" d="M20 36h8l-4 8z"/>
-<path fill="#b72f3b" d="M15 39h5v12h-4zM29 39h5v12h-4z"/>
-<path fill="#d8aa55" d="M22 43h4v5h-4zM20 50h8v3h-8z"/>
-<!-- arms -->
-<path fill="#f2b88e" d="M13 39h4v10h-3v-3h-3v-4zM31 39h4v8h-3v3h-3v-5h2z"/>
-<!-- skirt and boots -->
-<path fill="#9d2637" d="M15 51h18l3 7H12z"/>
-<path fill="#e4bd65" d="M17 53h14v2H17z"/>
-<path fill="#2c2638" d="M17 57h5v5h-7v-3h2zM27 57h5v3h2v2h-7z"/>
-<!-- fluffy tails -->
-<path fill="#f0d5c4" d="M34 40h5v-4h4v4h3v5h-4v4h-5v-4h-3zM7 40h4v-4h4v4h3v5h-4v4H9v-4H6z"/>
-<path fill="#c94b4c" d="M37 39h4v-2h2v5h3v3h-4v3h-4v-4h-2zM8 39h3v-2h2v5h3v3h-4v3H9v-4H7z"/>
-<path fill="#f4e7d8" d="M39 42h3v3h-3zM10 42h3v3h-3z"/>
-<!-- highlights -->
-<path fill="#f6d17b" d="M18 38h2v3h-2zM28 38h2v3h-2zM23 47h3v2h-3z"/>
+<path fill="#f5c59e" d="M17 20h14v10l-3 5h-8l-3-5z"/>
+<path fill="#e9a984" d="M18 28h2v4h3v2h-4l-2-4zM29 28h2l-1 4h-3v2h-2l3-3z"/>
+<!-- eyes and expression -->
+<path fill="#fff0d7" d="M18 24h5v4h-5zM26 24h5v4h-5z"/>
+<path fill="#8c2638" d="M20 24h2v4h-2zM28 24h2v4h-2z"/>
+<path fill="#fff" d="M20 24h1v1h-1zM28 24h1v1h-1z"/>
+<path fill="#d85b62" d="M23 30h3v1h-3z"/>
+<!-- bangs -->
+<path fill="#b72f3e" d="M15 18h6v4h-3v4h-3zM21 17h5v5h-3v4h-2zM26 18h7v6h-3v-3h-4z"/>
+<path fill="#f16a62" d="M17 19h2v3h-2zM23 18h2v3h-2zM29 19h2v2h-2z"/>
+<!-- neck, collar and shoulders -->
+<path fill="#eeb58f" d="M21 34h6v5h-6z"/>
+<path fill="#f6eee0" d="M18 35h12l4 5-10 5-10-5z"/>
+<path fill="#29283d" d="M16 38h16l4 10-3 8H15l-3-8z"/>
+<!-- sleeves and arms -->
+<path fill="#a52c3c" d="M13 39h5v8h-3v5h-3v-5h-2v-4zM30 39h5l3 5-2 5h-3v-4h-3z"/>
+<path fill="#f3bd96" d="M11 47h4v5h-3v-2h-2zM34 47h4v4h-3v2h-2z"/>
+<path fill="#e9c36d" d="M13 40h4v2h-4zM32 40h4v2h-4z"/>
+<!-- bodice and gold trim -->
+<path fill="#f6eee0" d="M20 39h8l-4 7z"/>
+<path fill="#c13a46" d="M17 40h4v9h-4zM28 40h4v9h-4z"/>
+<path fill="#e7bd62" d="M20 45h8v2h-8zM22 39h4v2h-4zM23 48h2v3h-2z"/>
+<path fill="#f8d88a" d="M21 42h2v2h-2zM26 42h2v2h-2z"/>
+<!-- layered skirt -->
+<path fill="#7f2536" d="M15 50h18l4 8H11z"/>
+<path fill="#c33c4a" d="M14 51h20l2 5H12z"/>
+<path fill="#f1d27d" d="M14 53h21v2H14zM18 56h13v2H18z"/>
+<path fill="#f7eee0" d="M20 51h8v2h-8z"/>
+<!-- legs and boots -->
+<path fill="#f1bc98" d="M18 57h5v3h-5zM26 57h5v3h-5z"/>
+<path fill="#30283b" d="M17 59h6v3h-8v-2h2zM26 59h6v2h2v1h-9v-2h1z"/>
+<path fill="#d8ad5e" d="M16 60h5v1h-5zM28 60h5v1h-5z"/>
+<!-- small gold ornaments -->
+<path fill="#f8d985" d="M14 18h2v2h-2zM33 18h2v2h-2zM19 36h2v2h-2zM28 36h2v2h-2z"/>
 </svg>
