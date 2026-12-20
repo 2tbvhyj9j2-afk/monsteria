@@ -3,7 +3,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const DB_NAME = "monsteria-save";
 const DB_STORE = "game";
 const starterData = [
- {id:"freina",art:"assets/characters/freina.webp",name:"フレイナ",element:"火",rarity:"SR",species:"炎狐族",role:"攻撃型",emoji:"🦊",color:"linear-gradient(145deg,#ffd4c3,#ff9c85)",level:5,xp:0,hp:125,atk:38,def:20,spd:27,skill:"フレイムバースト",evolution:"紅蓮九尾",desc:"赤い狐耳と炎の尻尾を持つ、元気いっぱいの炎狐族。仲間思いで、先陣を切って戦う。"},
+ {id:"freina",art:"assets/characters/無題541_20261220184259.png",name:"フレイナ",element:"火",rarity:"SR",species:"炎狐族",role:"攻撃型",emoji:"🦊",color:"linear-gradient(145deg,#ffd4c3,#ff9c85)",level:5,xp:0,hp:125,atk:38,def:20,spd:27,skill:"フレイムバースト",evolution:"紅蓮九尾",desc:"赤い狐耳と炎の尻尾を持つ、元気いっぱいの炎狐族。仲間思いで、先陣を切って戦う。"},
  {id:"milfi",art:"assets/characters/milfi.webp",name:"ミルフィ",element:"水",rarity:"R",species:"水精族",role:"回復型",emoji:"🧜‍♀️",color:"linear-gradient(145deg,#d1f1ff,#85c9f2)",level:5,xp:0,hp:145,atk:22,def:29,spd:20,skill:"しずくの癒し",evolution:"蒼海の女王",desc:"水色の髪と水の羽衣をまとった優しい水精。回復魔法で仲間を支える。"},
  {id:"sylphy",art:"assets/characters/sylphy.webp",name:"シルフィ",element:"風",rarity:"SR",species:"風妖精族",role:"速度型",emoji:"🧚‍♀️",color:"linear-gradient(145deg,#dcf6d9,#9bd9b0)",level:5,xp:0,hp:105,atk:31,def:18,spd:42,skill:"フェアリーダンス",evolution:"天翔妖精",desc:"小さな羽と緑の髪が特徴の風妖精。誰よりも速く動き、連続攻撃を得意とする。"},
  {id:"gaia",art:"assets/characters/gaia.webp",name:"ガイア",element:"土",rarity:"SR",species:"大地精霊族",role:"防御型",emoji:"🪨",color:"linear-gradient(145deg,#e8e0c8,#b8c59b)",level:1,xp:0,hp:180,atk:21,def:42,spd:12,skill:"大地の守り",evolution:"天地母神",desc:"大地の結晶を身にまとった守護者。寡黙だが、仲間を守る意志は誰よりも強い。"},
