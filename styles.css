@@ -136,3 +136,22 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 @keyframes actorSkill{0%{transform:translateX(0) scale(1);filter:brightness(1)}20%{transform:translateX(-7px) scale(.96);filter:brightness(1.3)}55%{transform:translateX(32px) scale(1.12);filter:brightness(1.8) drop-shadow(0 0 18px #ffe58a)}100%{transform:translateX(0) scale(1);filter:brightness(1)}}
 @keyframes actorGuard{0%,100%{transform:translateY(0) scale(1)}35%,70%{transform:translateY(7px) scale(.94)}}
 @keyframes actorHit{0%,100%{transform:translateX(0);filter:brightness(1)}20%,60%{transform:translateX(-9px);filter:brightness(1.9) saturate(.5)}40%,80%{transform:translateX(7px);filter:brightness(1.3)}}
+
+
+/* Premium character collection cards */
+.monster-grid{gap:13px}
+.monster-card{border-radius:19px;background:#fff;box-shadow:0 7px 20px #39245212;transition:transform .18s ease,box-shadow .18s ease}
+.monster-card:active{transform:scale(.98)}
+.monster-art{height:248px;isolation:isolate;background-image:radial-gradient(circle at 50% 42%,#ffffffc9,transparent 67%);overflow:hidden}
+.monster-art:before{width:155px;height:155px;top:48px;background:#ffffff55;filter:blur(2px)}
+.monster-art-halo{position:absolute;z-index:0;left:12%;right:12%;bottom:8px;height:24px;border-radius:50%;background:#ffffff65;filter:blur(12px)}
+.monster-card-image{z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 8px #34214b24)}
+.monster-element-badge,.monster-rarity-badge{position:absolute;z-index:3;top:9px;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:900;backdrop-filter:blur(8px);box-shadow:0 2px 7px #39245212}
+.monster-element-badge{left:8px;background:#ffffffd9;color:#594a72}
+.monster-rarity-badge{right:8px;background:#5c4385e8;color:#fff}
+.monster-card .card-info{padding:10px 11px 12px}
+.monster-card .card-top b{font-size:14px;letter-spacing:.2px}
+.monster-owned-mark{font-size:8px;font-weight:900;color:#8c72bd;background:#f2ecfb;border-radius:12px;padding:4px 7px}
+.monster-card .card-meta{font-size:9px;margin-top:7px}
+.monster-card .level-tag{font-weight:900}
+@media(max-width:380px){.monster-art{height:220px}.monster-grid{gap:9px}}
