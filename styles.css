@@ -155,3 +155,9 @@ main{padding:18px 17px 22px}.screen{display:none;animation:fade .2s ease}.screen
 .monster-card .card-meta{font-size:9px;margin-top:7px}
 .monster-card .level-tag{font-weight:900}
 @media(max-width:380px){.monster-art{height:220px}.monster-grid{gap:9px}}
+
+
+/* Larger character artwork in collection cards */
+.monster-art{height:286px}
+.monster-card-image{transform:scale(1.22);transform-origin:center bottom}
+@media(max-width:380px){.monster-art{height:260px}.monster-card-image{transform:scale(1.2)}}
